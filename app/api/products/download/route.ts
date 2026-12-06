@@ -77,7 +77,7 @@ function addBudgetTemplate(ctx: WorkbookContext) {
   totalRow.getCell(4).numFmt = '#,##0.00';
   totalRow.getCell(5).numFmt = '#,##0.00';
   [20, 34, 16, 16, 16, 28, 20, 34].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
-  ws.freezePanes = 'A3';
+  ws.views = [{ state: 'frozen', ySplit: 2 }];
   ws.autoFilter = { from: 'A2', to: 'H57' };
 }
 
@@ -102,7 +102,7 @@ function addWeddingTemplate(ctx: WorkbookContext) {
   total.getCell(4).value = { formula: 'SUM(D7:D96)' };
   total.getCell(5).value = { formula: 'C97-D97' };
   [20, 36, 16, 16, 16, 16, 28, 20].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
-  ws.freezePanes = 'A7';
+  ws.views = [{ state: 'frozen', ySplit: 6 }];
 }
 
 function addCorporateTemplate(ctx: WorkbookContext) {
@@ -216,7 +216,7 @@ function addChecklistTemplate(ctx: WorkbookContext) {
   ];
   for (let i = 0; i < 320; i += 1) ws.addRow([phases[Math.floor(i / 36) % phases.length], tasks[i % tasks.length], '', '', '', 'Not started', '']);
   [26, 46, 24, 16, 16, 18, 42].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
-  ws.freezePanes = 'A3';
+  ws.views = [{ state: 'frozen', ySplit: 2 }];
   ws.autoFilter = { from: 'A2', to: 'G322' };
 }
 
