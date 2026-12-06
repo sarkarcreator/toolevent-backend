@@ -272,7 +272,6 @@ export async function GET(req: NextRequest) {
     const workbook = new ExcelJS.Workbook();
     workbook.creator = 'Toolbox.Events';
     workbook.created = new Date();
-    workbook.properties.subject = product.name;
     workbook.properties.title = product.name;
 
     buildWorkbook({
